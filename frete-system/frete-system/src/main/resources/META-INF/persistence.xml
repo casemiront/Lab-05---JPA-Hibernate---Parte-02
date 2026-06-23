@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!-- Unidade de persistência para H2 (testes/desenvolvimento) -->
+    <persistence-unit name="frete-h2" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>br.ifma.dcomp.fretes.model.PessoaFisica</class>
+        <class>br.ifma.dcomp.fretes.model.Cliente</class>
+        <class>br.ifma.dcomp.fretes.model.Funcionario</class>
+        <class>br.ifma.dcomp.fretes.model.Dependente</class>
+        <class>br.ifma.dcomp.fretes.model.Filial</class>
+        <class>br.ifma.dcomp.fretes.model.TipoVeiculo</class>
+        <class>br.ifma.dcomp.fretes.model.Veiculo</class>
+        <class>br.ifma.dcomp.fretes.model.Cidade</class>
+        <class>br.ifma.dcomp.fretes.model.Distancia</class>
+        <class>br.ifma.dcomp.fretes.model.CategoriaFrete</class>
+        <class>br.ifma.dcomp.fretes.model.ItemFrete</class>
+        <class>br.ifma.dcomp.fretes.model.Frete</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:fretedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"/>
+            <property name="jakarta.persistence.jdbc.user" value="alcides_neto"/>
+            <property name="jakarta.persistence.jdbc.password" value="hplr7879"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="create-drop"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+
+    <!-- Unidade de persistência para MySQL (produção) -->
+    <persistence-unit name="frete-mysql" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>br.ifma.dcomp.fretes.model.PessoaFisica</class>
+        <class>br.ifma.dcomp.fretes.model.Cliente</class>
+        <class>br.ifma.dcomp.fretes.model.Funcionario</class>
+        <class>br.ifma.dcomp.fretes.model.Dependente</class>
+        <class>br.ifma.dcomp.fretes.model.Filial</class>
+        <class>br.ifma.dcomp.fretes.model.TipoVeiculo</class>
+        <class>br.ifma.dcomp.fretes.model.Veiculo</class>
+        <class>br.ifma.dcomp.fretes.model.Cidade</class>
+        <class>br.ifma.dcomp.fretes.model.Distancia</class>
+        <class>br.ifma.dcomp.fretes.model.CategoriaFrete</class>
+        <class>br.ifma.dcomp.fretes.model.ItemFrete</class>
+        <class>br.ifma.dcomp.fretes.model.Frete</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/fretes_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="root"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
